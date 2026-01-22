@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<!-- Template feito com ajuda da Ia e fiz alterações ao longo dos testes -->
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.ward.planejador503020.controller.PlanejadorController"
+            style="-fx-background-color: #f4f4f4; -fx-font-family: 'Segoe UI', sans-serif;">
+
+    <top>
+        <HBox style="-fx-background-color: #2c3e50; -fx-padding: 15;" alignment="CENTER_LEFT">
+            <Label text="Planejador Financeiro 50/30/20" textFill="WHITE">
+                <font>
+                    <Font name="System Bold" size="20.0"/>
+                </font>
+            </Label>
+        </HBox>
+    </top>
+
+    <left>
+        <VBox spacing="15" style="-fx-padding: 20; -fx-background-color: white;">
+            <Label text="Nova Transação" style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+
+            <VBox spacing="5">
+                <Label text="Descrição"/>
+                <TextField fx:id="campoDescricao" promptText="Ex: Salário, Mercado..."/>
+            </VBox>
+
+            <VBox spacing="5">
+                <Label text="Valor (R$)"/>
+                <TextField fx:id="campoValor" promptText="0.00"/>
+            </VBox>
+
+            <VBox spacing="5">
+                <Label text="Categoria"/>
+                <ComboBox fx:id="comboCategoria" maxWidth="Infinity"/>
+            </VBox>
+
+            <VBox spacing="5">
+                <Label text="Data"/>
+                <DatePicker fx:id="campoData" maxWidth="Infinity"/>
+            </VBox>
+
+            <Button text="Adicionar" onAction="#onAdicionarClick"
+                    style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-cursor: hand;"
+                    maxWidth="Infinity"/>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox style="-fx-padding: 20;">
+            <Label text="Histórico" style="-fx-font-weight: bold; -fx-font-size: 14px; -fx-padding: 0 0 10 0;"/>
+            <TableView fx:id="tabelaTransacoes" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colData" text="Data" prefWidth="100"/>
+                    <TableColumn fx:id="colDescricao" text="Descrição" prefWidth="200"/>
+                    <TableColumn fx:id="colCategoria" text="Categoria" prefWidth="150"/>
+                    <TableColumn fx:id="colValor" text="Valor" prefWidth="100"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+
+    <right>
+        <VBox spacing="20" style="-fx-padding: 20; -fx-background-color: white; -fx-pref-width: 300;">
+            <Label text="Análise 50/30/20" style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+
+            <PieChart fx:id="graficoGastos" labelsVisible="false" VBox.vgrow="ALWAYS"/>
+
+            <Label fx:id="labelResumo" text="Adicione rendas e despesas para ver o resumo." wrapText="true"
+                   style="-fx-background-color: #ecf0f1; -fx-padding: 10; -fx-background-radius: 5;"/>
+        </VBox>
+    </right>
+
+</BorderPane>

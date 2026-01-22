@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="10" xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.finance.controllers.DashboardController">
+
+    <padding>
+        <Insets top="10" right="10" bottom="10" left="10"/>
+    </padding>
+
+    <Label text="Financial Dashboard" style="-fx-font-size: 20px;"/>
+
+    <HBox spacing="10">
+        <TextField fx:id="dateField" promptText="Date (yyyy-MM-dd)"/>
+        <TextField fx:id="categoryField" promptText="Category"/>
+        <TextField fx:id="valueField" promptText="Value"/>
+        <ChoiceBox fx:id="typeChoice"/>
+        <Button text="Add" onAction="#onAdd"/>
+    </HBox>
+
+    <HBox spacing="10">
+        <Button text="Show Pie Chart" onAction="#onShowPie"/>
+        <Button text="Show Bar Chart" onAction="#onShowBar"/>
+        <Button text="Toggle Theme" onAction="#onToggleTheme"/>
+    </HBox>
+
+    <HBox spacing="10">
+        <TextField fx:id="yearField" promptText="Year"/>
+        <TextField fx:id="monthField" promptText="Month"/>
+        <Button text="Filter" onAction="#onFilter"/>
+        <Button text="Clear Filter" onAction="#onClearFilter"/>
+    </HBox>
+
+    <HBox spacing="10">
+        <Button text="Export CSV" onAction="#onExportCsv"/>
+        <Button text="Import CSV" onAction="#onImportCsv"/>
+        <Button text="Export PDF" onAction="#onExportPdf"/>
+    </HBox>
+
+    <TableView fx:id="table" prefHeight="300">
+        <columns>
+            <TableColumn fx:id="dateCol" text="Date" prefWidth="100"/>
+            <TableColumn fx:id="categoryCol" text="Category" prefWidth="150"/>
+            <TableColumn fx:id="valueCol" text="Value" prefWidth="100"/>
+            <TableColumn fx:id="typeCol" text="Type" prefWidth="100"/>
+        </columns>
+    </TableView>
+
+</VBox>

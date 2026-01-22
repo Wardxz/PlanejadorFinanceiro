@@ -1,0 +1,17 @@
+.root {
+    -fx-base: #f0f0f0;
+    -fx-background: #ffffff;
+    -fx-control-inner-background: white;
+    -fx-text-fill: black;
+}
+.label {
+    -fx-text-fill: black;
+}
+.button {
+    -fx-background-color: #e0e0e0;
+    -fx-text-fill: black;
+}
+.text-field {
+    -fx-background-color: white;
+    -fx-text-fill: black;
+}
